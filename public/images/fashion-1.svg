@@ -1,0 +1,7 @@
+<svg width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="200" fill="#ffe4e1"/>
+  <rect x="50" y="30" width="200" height="120" fill="#ffb6c1" rx="15"/>
+  <circle cx="100" cy="90" r="25" fill="#ff69b4"/>
+  <circle cx="200" cy="90" r="25" fill="#ff1493"/>
+  <text x="150" y="170" text-anchor="middle" fill="#d14836" font-family="Arial" font-size="14" font-weight="bold">Fashion Item</text>
+</svg>

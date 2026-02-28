@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - ShopZone</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            padding: 2rem 0;
+        }
+        
+        .product-images {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 1rem;
+        }
+        
+        .thumbnail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border: 2px solid transparent;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .thumbnail.active {
+            border-color: #667eea;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .product-info-detail {
+            padding: 2rem 0;
+        }
+        
+        .product-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .product-price-detail {
+            font-size: 1.8rem;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .color-options {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .color-option.selected {
+            border-color: #667eea;
+            transform: scale(1.2);
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .product-actions-detail {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .product-description {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        
+        .product-description h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        @media (max-width: 768px) {
+            .product-detail {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .product-images {
+                grid-template-columns: 1fr;
+            }
+            
+            .thumbnail-list {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+            
+            .product-actions-detail {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">ShopZone</a>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/shop">Shop</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/reviews">Reviews</a></li>
+                </ul>
+                <div class="header-actions">
+                    <div class="user-actions">
+                        <div id="authButtons" class="auth-buttons">
+                            <button class="btn btn-secondary" onclick="openAuthModal()">Login</button>
+                            <button class="btn btn-primary" onclick="openAuthModal()">Signup</button>
+                        </div>
+                        <div id="userInfo" class="user-info" style="display: none;">
+                            <div class="coins-display">🪙 <span id="userCoins">0</span></div>
+                            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                        </div>
+                    </div>
+                    <div style="position: relative;">
+                        <a href="/cart" class="btn btn-primary">🛒 Cart</a>
+                        <span id="cartBadge" class="cart-badge" style="display: none;">0</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div id="loadingIndicator" style="text-align: center; padding: 2rem;">
+                    <p>Loading product details...</p>
+                </div>
+                
+                <div id="productDetailContainer" class="product-detail" style="display: none;">
+                    <div class="product-images">
+                        <div class="thumbnail-list" id="thumbnailList">
+                            <!-- Thumbnails will be loaded here -->
+                        </div>
+                        <div>
+                            <img id="mainImage" class="main-image" src="" alt="">
+                        </div>
+                    </div>
+                    
+                    <div class="product-info-detail">
+                        <h1 id="productTitle" class="product-title"></h1>
+                        <div id="productPrice" class="product-price-detail"></div>
+                        
+                        <div id="colorOptionsContainer" class="color-options" style="display: none;">
+                            <!-- Color options will be loaded here -->
+                        </div>
+                        
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                            <input type="number" id="quantityInput" class="quantity-input" value="1" min="1" readonly>
+                            <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                        </div>
+                        
+                        <div class="product-actions-detail">
+                            <button class="btn btn-primary btn-large" onclick="addToCart()">🛒 Add to Cart</button>
+                            <button class="btn btn-secondary btn-large" onclick="buyNow()">⚡ Buy Now</button>
+                            <button class="btn btn-secondary btn-large" onclick="toggleFavourite()">❤️</button>
+                        </div>
+                        
+                        <div class="product-description">
+                            <h3>Product Description</h3>
+                            <p id="productDescription"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="productNotFound" style="text-align: center; padding: 3rem; display: none;">
+                    <h2>Product Not Found</h2>
+                    <p>The product you're looking for doesn't exist or has been removed.</p>
+                    <a href="/shop" class="btn btn-primary">Continue Shopping</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ShopZone</h3>
+                    <p>Your ultimate shopping destination</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/shop">Shop</a>
+                    <a href="/about">About Us</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a href="/reviews">Reviews</a>
+                    <a href="/favourites">Favourites</a>
+                    <a href="/cart">Cart</a>
+                    <a href="#">Track Order</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Policies</h3>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Return Policy</a>
+                    <a href="#">Shipping Info</a>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #555;">
+                <p>&copy; 2024 ShopZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <h2>Welcome to ShopZone</h2>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" onclick="switchAuthTab('signup')">Signup</div>
+            </div>
+
+            <div id="loginPanel" class="auth-panel active">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Username or Email</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+            </div>
+
+            <div id="signupPanel" class="auth-panel">
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="tel" id="signupContact" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="signupUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Referral Code (Optional)</label>
+                        <input type="text" id="referralCode" placeholder="Enter referral username">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Signup</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/product-detail.js"></script>
+</body>
+</html>

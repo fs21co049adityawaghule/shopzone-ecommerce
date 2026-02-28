@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - ShopZone</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">ShopZone</a>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/shop">Shop</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/reviews">Reviews</a></li>
+                </ul>
+                <div class="header-actions">
+                    <div class="user-actions">
+                        <div id="authButtons" class="auth-buttons">
+                            <button class="btn btn-secondary" onclick="openAuthModal()">Login</button>
+                            <button class="btn btn-primary" onclick="openAuthModal()">Signup</button>
+                        </div>
+                        <div id="userInfo" class="user-info" style="display: none;">
+                            <div class="coins-display">🪙 <span id="userCoins">0</span></div>
+                            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                        </div>
+                    </div>
+                    <div style="position: relative;">
+                        <a href="/cart" class="btn btn-primary">🛒 Cart</a>
+                        <span id="cartBadge" class="cart-badge" style="display: none;">0</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <h1>Shop All Products</h1>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <select id="categoryFilter" onchange="filterProducts()" style="padding: 0.5rem; border-radius: 5px; border: 1px solid #ddd;">
+                            <option value="">All Categories</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="home">Home</option>
+                            <option value="books">Books</option>
+                            <option value="toys">Toys</option>
+                            <option value="sports">Sports</option>
+                            <option value="beauty">Beauty</option>
+                            <option value="food">Food</option>
+                        </select>
+                        
+                        <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()" style="padding: 0.5rem; border-radius: 5px; border: 1px solid #ddd; min-width: 200px;">
+                    </div>
+                    
+                    <select id="sortBy" onchange="sortProducts()" style="padding: 0.5rem; border-radius: 5px; border: 1px solid #ddd;">
+                        <option value="newest">Newest First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="trending">Trending</option>
+                    </select>
+                </div>
+
+                <div id="productsContainer" class="products-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+
+                <div id="loadingIndicator" style="text-align: center; padding: 2rem; display: none;">
+                    <p>Loading products...</p>
+                </div>
+
+                <div id="noProducts" style="text-align: center; padding: 2rem; display: none;">
+                    <h3>No products found</h3>
+                    <p>Try adjusting your filters or search terms.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ShopZone</h3>
+                    <p>Your ultimate shopping destination</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/shop">Shop</a>
+                    <a href="/about">About Us</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a href="/reviews">Reviews</a>
+                    <a href="/favourites">Favourites</a>
+                    <a href="/cart">Cart</a>
+                    <a href="#">Track Order</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Policies</h3>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Return Policy</a>
+                    <a href="#">Shipping Info</a>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #555;">
+                <p>&copy; 2024 ShopZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <h2>Welcome to ShopZone</h2>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" onclick="switchAuthTab('signup')">Signup</div>
+            </div>
+
+            <div id="loginPanel" class="auth-panel active">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Username or Email</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+            </div>
+
+            <div id="signupPanel" class="auth-panel">
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="tel" id="signupContact" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="signupUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Referral Code (Optional)</label>
+                        <input type="text" id="referralCode" placeholder="Enter referral username">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Signup</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="200" fill="#e6f3ff"/>
+  <rect x="75" y="40" width="150" height="100" fill="#4a90e2" rx="10"/>
+  <rect x="120" y="70" width="60" height="40" fill="#ffffff" rx="5"/>
+  <circle cx="130" cy="90" r="8" fill="#333"/>
+  <circle cx="170" cy="90" r="8" fill="#333"/>
+  <text x="150" y="170" text-anchor="middle" fill="#2c3e50" font-family="Arial" font-size="14" font-weight="bold">Electronics</text>
+</svg>

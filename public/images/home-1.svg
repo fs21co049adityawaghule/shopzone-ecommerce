@@ -1,0 +1,8 @@
+<svg width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="200" fill="#f0fff0"/>
+  <ellipse cx="150" cy="100" rx="80" ry="60" fill="#90ee90"/>
+  <circle cx="130" cy="90" r="15" fill="#228b22"/>
+  <circle cx="170" cy="90" r="15" fill="#228b22"/>
+  <path d="M150 85 L150 115" stroke="#228b22" stroke-width="3"/>
+  <text x="150" y="170" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-size="14" font-weight="bold">Home & Living</text>
+</svg>

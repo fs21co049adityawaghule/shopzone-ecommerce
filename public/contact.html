@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - ShopZone</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        .contact-hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-form-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-form-section h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            min-height: 150px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info-section {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        
+        .contact-info-section h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .contact-info-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .contact-info-icon {
+            width: 50px;
+            height: 50px;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.5rem;
+        }
+        
+        .contact-info-details h3 {
+            margin-bottom: 0.3rem;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .contact-info-details p {
+            color: #666;
+            margin: 0;
+            font-size: 1rem;
+        }
+        
+        .social-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .social-section h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links-contact {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .social-link-contact {
+            width: 50px;
+            height: 50px;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+        
+        .social-link-contact:hover {
+            transform: scale(1.1);
+            background: #764ba2;
+        }
+        
+        .map-section {
+            margin-top: 3rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .map-section iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .working-hours {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+        
+        .working-hours h4 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .working-hours p {
+            color: #666;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .map-section iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">ShopZone</a>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/shop">Shop</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/reviews">Reviews</a></li>
+                </ul>
+                <div class="header-actions">
+                    <div class="user-actions">
+                        <div id="authButtons" class="auth-buttons">
+                            <button class="btn btn-secondary" onclick="openAuthModal()">Login</button>
+                            <button class="btn btn-primary" onclick="openAuthModal()">Signup</button>
+                        </div>
+                        <div id="userInfo" class="user-info" style="display: none;">
+                            <div class="coins-display">🪙 <span id="userCoins">0</span></div>
+                            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                        </div>
+                    </div>
+                    <div style="position: relative;">
+                        <a href="/cart" class="btn btn-primary">🛒 Cart</a>
+                        <span id="cartBadge" class="cart-badge" style="display: none;">0</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="contact-container">
+                    <div class="contact-hero">
+                        <h1>Get in Touch</h1>
+                        <p>We're here to help! Contact us for any questions or support.</p>
+                    </div>
+
+                    <div class="contact-content">
+                        <div class="contact-form-section">
+                            <h2>Send us a Message</h2>
+                            
+                            <div id="successMessage" class="success-message">
+                                ✅ Your message has been sent successfully! We'll get back to you soon.
+                            </div>
+                            
+                            <div id="errorMessage" class="error-message">
+                                ❌ Oops! Something went wrong. Please try again.
+                            </div>
+                            
+                            <form id="contactForm" onsubmit="submitContactForm(event)">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input type="text" id="contactName" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Email Address *</label>
+                                    <input type="email" id="contactEmail" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Phone Number *</label>
+                                    <input type="tel" id="contactPhone" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Subject</label>
+                                    <select id="contactSubject">
+                                        <option value="General Inquiry">General Inquiry</option>
+                                        <option value="Order Support">Order Support</option>
+                                        <option value="Product Information">Product Information</option>
+                                        <option value="Return & Refund">Return & Refund</option>
+                                        <option value="Technical Support">Technical Support</option>
+                                        <option value="Partnership">Partnership</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Message *</label>
+                                    <textarea id="contactMessage" placeholder="Tell us how we can help you..." required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                            </form>
+                        </div>
+
+                        <div class="contact-info-section">
+                            <h2>Contact Information</h2>
+                            
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon">📞</div>
+                                <div class="contact-info-details">
+                                    <h3>Phone</h3>
+                                    <p>1800-123-4567 (Toll Free)</p>
+                                    <p>+91-98765-43210</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon">📧</div>
+                                <div class="contact-info-details">
+                                    <h3>Email</h3>
+                                    <p>support@shopzone.com</p>
+                                    <p>info@shopzone.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon">📍</div>
+                                <div class="contact-info-details">
+                                    <h3>Office Address</h3>
+                                    <p>123 Shopping Street</p>
+                                    <p>Commercial Area, City - 400001</p>
+                                    <p>Maharashtra, India</p>
+                                </div>
+                            </div>
+                            
+                            <div class="working-hours">
+                                <h4>🕐 Working Hours</h4>
+                                <p><span>Monday - Friday:</span> <span>9:00 AM - 8:00 PM</span></p>
+                                <p><span>Saturday:</span> <span>10:00 AM - 6:00 PM</span></p>
+                                <p><span>Sunday:</span> <span>10:00 AM - 4:00 PM</span></p>
+                            </div>
+                            
+                            <div class="social-section">
+                                <h3>Follow Us</h3>
+                                <p>Connect with us on social media</p>
+                                <div class="social-links-contact">
+                                    <a href="#" class="social-link-contact">📘</a>
+                                    <a href="#" class="social-link-contact">📷</a>
+                                    <a href="#" class="social-link-contact">🐦</a>
+                                    <a href="#" class="social-link-contact">📺</a>
+                                    <a href="#" class="social-link-contact">💼</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-section">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.123456789!2d72.83212345678901!3d19.123456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sMumbai!5e0!3m2!1sen!2sin!4v1234567890"
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ShopZone</h3>
+                    <p>Your ultimate shopping destination</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/shop">Shop</a>
+                    <a href="/about">About Us</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a href="/reviews">Reviews</a>
+                    <a href="/favourites">Favourites</a>
+                    <a href="/cart">Cart</a>
+                    <a href="#">Track Order</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Policies</h3>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Return Policy</a>
+                    <a href="#">Shipping Info</a>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #555;">
+                <p>&copy; 2024 ShopZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <h2>Welcome to ShopZone</h2>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" onclick="switchAuthTab('signup')">Signup</div>
+            </div>
+
+            <div id="loginPanel" class="auth-panel active">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Username or Email</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+            </div>
+
+            <div id="signupPanel" class="auth-panel">
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="tel" id="signupContact" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="signupUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Referral Code (Optional)</label>
+                        <input type="text" id="referralCode" placeholder="Enter referral username">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Signup</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/contact.js"></script>
+</body>
+</html>

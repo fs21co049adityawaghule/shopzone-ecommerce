@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - ShopZone</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        .cart-header {
+            text-align: center;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .cart-header h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .cart-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 3rem;
+        }
+        
+        .cart-items {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .cart-item-price {
+            color: #667eea;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background: #f8f9fa;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .cart-item-total {
+            text-align: right;
+        }
+        
+        .item-total-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .remove-item {
+            color: #f5576c;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        
+        .remove-item:hover {
+            color: #dc3545;
+        }
+        
+        .cart-summary {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .summary-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .summary-card h3 {
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-size: 1.3rem;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+        
+        .summary-row.total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #333;
+            padding-top: 1rem;
+            border-top: 2px solid #eee;
+        }
+        
+        .coupon-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .coupon-input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .coupon-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .btn-coupon {
+            background: #28a745;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-coupon:hover {
+            background: #218838;
+        }
+        
+        .coupon-message {
+            padding: 0.5rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .coupon-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .coupon-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .coins-section {
+            background: #fff3cd;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .coins-section p {
+            color: #856404;
+            margin: 0;
+        }
+        
+        .coins-input-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .coins-input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .btn-checkout {
+            width: 100%;
+            padding: 1rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-checkout:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .delivery-address {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+        
+        .delivery-address h3 {
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-size: 1.3rem;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+        
+        .empty-cart h2 {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        
+        .empty-cart p {
+            color: #888;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .empty-cart-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .checkout-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .checkout-content {
+            background-color: white;
+            margin: 2% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .cart-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .cart-summary {
+                position: static;
+            }
+            
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+                gap: 1rem;
+            }
+            
+            .cart-item-image {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .cart-item-total {
+                grid-column: 2;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">ShopZone</a>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/shop">Shop</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/reviews">Reviews</a></li>
+                </ul>
+                <div class="header-actions">
+                    <div class="user-actions">
+                        <div id="authButtons" class="auth-buttons">
+                            <button class="btn btn-secondary" onclick="openAuthModal()">Login</button>
+                            <button class="btn btn-primary" onclick="openAuthModal()">Signup</button>
+                        </div>
+                        <div id="userInfo" class="user-info" style="display: none;">
+                            <div class="coins-display">🪙 <span id="userCoins">0</span></div>
+                            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                        </div>
+                    </div>
+                    <div style="position: relative;">
+                        <a href="/cart" class="btn btn-primary">🛒 Cart</a>
+                        <span id="cartBadge" class="cart-badge" style="display: none;">0</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="cart-container">
+                    <div class="cart-header">
+                        <h1>🛒 Shopping Cart</h1>
+                    </div>
+
+                    <div id="loginPrompt" class="login-prompt" style="display: none;">
+                        <h3>🔒 Login Required</h3>
+                        <p>Please login to view and manage your shopping cart.</p>
+                        <button class="btn btn-primary" onclick="openAuthModal()">Login Now</button>
+                    </div>
+
+                    <div id="cartContent" style="display: none;">
+                        <div class="cart-content">
+                            <div>
+                                <div id="cartItemsContainer" class="cart-items">
+                                    <!-- Cart items will be loaded here -->
+                                </div>
+
+                                <div id="emptyCart" class="empty-cart" style="display: none;">
+                                    <div class="empty-cart-icon">🛒</div>
+                                    <h2>Your cart is empty</h2>
+                                    <p>Looks like you haven't added anything to your cart yet!</p>
+                                    <a href="/shop" class="btn btn-primary">Start Shopping</a>
+                                </div>
+                            </div>
+
+                            <div class="cart-summary">
+                                <div class="summary-card">
+                                    <h3>Order Summary</h3>
+                                    
+                                    <div class="summary-row">
+                                        <span>Subtotal:</span>
+                                        <span id="subtotal">₹0</span>
+                                    </div>
+                                    
+                                    <div class="summary-row">
+                                        <span>Discount:</span>
+                                        <span id="discount" style="color: #28a745;">-₹0</span>
+                                    </div>
+                                    
+                                    <div class="summary-row">
+                                        <span>Delivery:</span>
+                                        <span style="color: #28a745;">FREE</span>
+                                    </div>
+                                    
+                                    <div class="summary-row total">
+                                        <span>Total:</span>
+                                        <span id="total">₹0</span>
+                                    </div>
+
+                                    <button class="btn-checkout" onclick="openCheckoutModal()">Proceed to Checkout</button>
+                                </div>
+
+                                <div class="summary-card">
+                                    <div class="coupon-section">
+                                        <h4>🎟️ Coupon Code</h4>
+                                        <div class="coupon-input-group">
+                                            <input type="text" id="couponInput" class="coupon-input" placeholder="Enter coupon code">
+                                            <button class="btn-coupon" onclick="applyCoupon()">Apply</button>
+                                        </div>
+                                        <div id="couponMessage" class="coupon-message"></div>
+                                    </div>
+
+                                    <div id="coinsSection" class="coins-section" style="display: none;">
+                                        <p>🪙 Use Coins: <span id="availableCoins">0</span> available</p>
+                                        <div class="coins-input-group">
+                                            <input type="number" id="coinsInput" class="coins-input" placeholder="Coins to use" min="0">
+                                            <button class="btn-coupon" onclick="applyCoins()">Apply</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="checkout-modal">
+        <div class="checkout-content">
+            <span class="close" onclick="closeCheckoutModal()">&times;</span>
+            <h2>🛍️ Complete Your Order</h2>
+            
+            <form id="checkoutForm" onsubmit="placeOrder(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phoneNumber" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Delivery Address *</label>
+                    <input type="text" id="streetAddress" placeholder="Street Address" required>
+                    <input type="text" id="city" placeholder="City" required style="margin-top: 0.5rem;">
+                    <input type="text" id="state" placeholder="State" required style="margin-top: 0.5rem;">
+                    <input type="text" id="pincode" placeholder="PIN Code" required style="margin-top: 0.5rem;">
+                </div>
+                
+                <div class="summary-row" style="margin: 1.5rem 0; padding: 1rem; background: #f8f9fa; border-radius: 5px;">
+                    <span><strong>Total Amount:</strong></span>
+                    <span id="checkoutTotal" style="font-weight: bold; color: #667eea;">₹0</span>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                    Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ShopZone</h3>
+                    <p>Your ultimate shopping destination</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/shop">Shop</a>
+                    <a href="/about">About Us</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a href="/reviews">Reviews</a>
+                    <a href="/favourites">Favourites</a>
+                    <a href="/cart">Cart</a>
+                    <a href="#">Track Order</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Policies</h3>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Return Policy</a>
+                    <a href="#">Shipping Info</a>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #555;">
+                <p>&copy; 2024 ShopZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <h2>Welcome to ShopZone</h2>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" onclick="switchAuthTab('signup')">Signup</div>
+            </div>
+
+            <div id="loginPanel" class="auth-panel active">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Username or Email</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+            </div>
+
+            <div id="signupPanel" class="auth-panel">
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="tel" id="signupContact" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="signupUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Referral Code (Optional)</label>
+                        <input type="text" id="referralCode" placeholder="Enter referral username">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Signup</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/cart.js"></script>
+</body>
+</html>

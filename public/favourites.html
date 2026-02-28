@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favourites - ShopZone</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .favourites-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        .favourites-header {
+            text-align: center;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .favourites-header h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .favourites-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .favourites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .favourite-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .favourite-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .favourite-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #f5576c;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+        
+        .favourite-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .favourite-info {
+            padding: 1.5rem;
+        }
+        
+        .favourite-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .favourite-price {
+            color: #667eea;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .favourite-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-remove {
+            background: #f5576c;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-remove:hover {
+            background: #dc3545;
+        }
+        
+        .empty-favourites {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+        
+        .empty-favourites h2 {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        
+        .empty-favourites p {
+            color: #888;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .favourite-heart {
+            font-size: 4rem;
+            color: #f5576c;
+            margin-bottom: 1rem;
+        }
+        
+        .loading-favourites {
+            text-align: center;
+            padding: 3rem;
+        }
+        
+        .loading-favourites p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .filter-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .filter-controls select {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            background: white;
+        }
+        
+        .favourites-count {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .favourites-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .favourites-header h1 {
+                font-size: 2rem;
+            }
+            
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-controls {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">ShopZone</a>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/shop">Shop</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/reviews">Reviews</a></li>
+                </ul>
+                <div class="header-actions">
+                    <div class="user-actions">
+                        <div id="authButtons" class="auth-buttons">
+                            <button class="btn btn-secondary" onclick="openAuthModal()">Login</button>
+                            <button class="btn btn-primary" onclick="openAuthModal()">Signup</button>
+                        </div>
+                        <div id="userInfo" class="user-info" style="display: none;">
+                            <div class="coins-display">🪙 <span id="userCoins">0</span></div>
+                            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                        </div>
+                    </div>
+                    <div style="position: relative;">
+                        <a href="/cart" class="btn btn-primary">🛒 Cart</a>
+                        <span id="cartBadge" class="cart-badge" style="display: none;">0</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="favourites-container">
+                    <div class="favourites-header">
+                        <h1>❤️ My Favourites</h1>
+                        <p>Your personal collection of loved products</p>
+                    </div>
+
+                    <div id="loginPrompt" class="login-prompt" style="display: none;">
+                        <h3>🔒 Login Required</h3>
+                        <p>Please login to view and manage your favourite products.</p>
+                        <button class="btn btn-primary" onclick="openAuthModal()">Login Now</button>
+                    </div>
+
+                    <div id="favouritesContent" style="display: none;">
+                        <div class="filter-section">
+                            <div class="filter-controls">
+                                <select id="sortBy" onchange="sortFavourites()">
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="name">Name: A to Z</option>
+                                </select>
+                                
+                                <select id="categoryFilter" onchange="filterByCategory()">
+                                    <option value="">All Categories</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="clothing">Clothing</option>
+                                    <option value="home">Home</option>
+                                    <option value="books">Books</option>
+                                    <option value="toys">Toys</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="beauty">Beauty</option>
+                                    <option value="food">Food</option>
+                                </select>
+                            </div>
+                            
+                            <div class="favourites-count">
+                                <span id="favouritesCount">0</span> Products
+                            </div>
+                        </div>
+
+                        <div id="loadingIndicator" class="loading-favourites" style="display: none;">
+                            <p>Loading your favourites...</p>
+                        </div>
+
+                        <div id="favouritesGrid" class="favourites-grid">
+                            <!-- Favourite items will be loaded here -->
+                        </div>
+
+                        <div id="emptyFavourites" class="empty-favourites" style="display: none;">
+                            <div class="favourite-heart">💔</div>
+                            <h2>No Favourites Yet</h2>
+                            <p>Start adding products you love to your favourites!</p>
+                            <a href="/shop" class="btn btn-primary">Start Shopping</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ShopZone</h3>
+                    <p>Your ultimate shopping destination</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/shop">Shop</a>
+                    <a href="/about">About Us</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a href="/reviews">Reviews</a>
+                    <a href="/favourites">Favourites</a>
+                    <a href="/cart">Cart</a>
+                    <a href="#">Track Order</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Policies</h3>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Return Policy</a>
+                    <a href="#">Shipping Info</a>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #555;">
+                <p>&copy; 2024 ShopZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <h2>Welcome to ShopZone</h2>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" onclick="switchAuthTab('signup')">Signup</div>
+            </div>
+
+            <div id="loginPanel" class="auth-panel active">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Username or Email</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+            </div>
+
+            <div id="signupPanel" class="auth-panel">
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="tel" id="signupContact" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="signupUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Referral Code (Optional)</label>
+                        <input type="text" id="referralCode" placeholder="Enter referral username">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Signup</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/favourites.js"></script>
+</body>
+</html>

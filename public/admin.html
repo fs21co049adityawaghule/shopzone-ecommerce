@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ShopZone</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .admin-dashboard {
+            display: flex;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .admin-sidebar {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            padding: 2rem 0;
+        }
+        
+        .admin-sidebar h3 {
+            padding: 0 2rem 1rem;
+            border-bottom: 1px solid #34495e;
+            margin-bottom: 1rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-menu a {
+            color: #ecf0f1;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            display: block;
+            transition: background 0.3s;
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #34495e;
+            border-left: 4px solid #667eea;
+        }
+        
+        .admin-main {
+            flex: 1;
+            padding: 2rem;
+            background: #f8f9fa;
+        }
+        
+        .admin-header {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-header h1 {
+            color: #333;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .admin-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .admin-tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .admin-tab:hover {
+            color: #667eea;
+        }
+        
+        .admin-tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .admin-table th,
+        .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-table th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .admin-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .btn-action {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-edit {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-view {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .btn-action:hover {
+            opacity: 0.8;
+        }
+        
+        .add-product-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .pagination button {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        .pagination button:hover {
+            background: #f8f9fa;
+        }
+        
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-processing {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .status-shipped {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-dashboard {
+                flex-direction: column;
+            }
+            
+            .admin-sidebar {
+                width: 100%;
+                padding: 1rem 0;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">ShopZone</a>
+                <div class="user-info">
+                    <div class="coins-display">👑 Admin</div>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="admin-dashboard">
+                <aside class="admin-sidebar">
+                    <h3>Admin Panel</h3>
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active" onclick="switchTab('dashboard')">📊 Dashboard</a></li>
+                        <li><a href="#" onclick="switchTab('products')">📦 Products</a></li>
+                        <li><a href="#" onclick="switchTab('orders')">🛒 Orders</a></li>
+                        <li><a href="#" onclick="switchTab('users')">👥 Users</a></li>
+                        <li><a href="#" onclick="switchTab('reviews')">⭐ Reviews</a></li>
+                        <li><a href="#" onclick="switchTab('coupons')">🎟️ Coupons</a></li>
+                        <li><a href="#" onclick="switchTab('contact')">📧 Contact</a></li>
+                    </ul>
+                </aside>
+
+                <main class="admin-main">
+                    <div class="admin-header">
+                        <h1>Admin Dashboard</h1>
+                        <div id="adminDateTime"></div>
+                    </div>
+
+                    <!-- Dashboard Tab -->
+                    <div id="dashboardTab" class="tab-content active">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number" id="totalUsers">-</div>
+                                <div class="stat-label">Total Users</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="totalProducts">-</div>
+                                <div class="stat-label">Total Products</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="totalOrders">-</div>
+                                <div class="stat-label">Total Orders</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="totalRevenue">-</div>
+                                <div class="stat-label">Total Revenue</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="pendingOrders">-</div>
+                                <div class="stat-label">Pending Orders</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="totalReviews">-</div>
+                                <div class="stat-label">Total Reviews</div>
+                            </div>
+                        </div>
+
+                        <div class="admin-content">
+                            <h2>Recent Orders</h2>
+                            <div id="recentOrders">
+                                <!-- Recent orders will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Tab -->
+                    <div id="productsTab" class="tab-content">
+                        <div class="admin-content">
+                            <h2>Product Management</h2>
+                            
+                            <button class="btn btn-primary" onclick="toggleAddProductForm()">+ Add New Product</button>
+                            
+                            <div id="addProductForm" class="add-product-form" style="display: none;">
+                                <h3>Add New Product</h3>
+                                <form id="newProductForm" onsubmit="addProduct(event)">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Product Name *</label>
+                                            <input type="text" id="productName" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Price *</label>
+                                            <input type="number" id="productPrice" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Category *</label>
+                                            <select id="productCategory" required>
+                                                <option value="">Select Category</option>
+                                                <option value="electronics">Electronics</option>
+                                                <option value="clothing">Clothing</option>
+                                                <option value="home">Home</option>
+                                                <option value="books">Books</option>
+                                                <option value="toys">Toys</option>
+                                                <option value="sports">Sports</option>
+                                                <option value="beauty">Beauty</option>
+                                                <option value="food">Food</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Sub-Category *</label>
+                                            <input type="text" id="productSubCategory" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Stock *</label>
+                                            <input type="number" id="productStock" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Images (comma separated URLs)</label>
+                                            <input type="text" id="productImages" placeholder="http://example.com/image1.jpg, http://example.com/image2.jpg">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Colors (comma separated)</label>
+                                            <input type="text" id="productColors" placeholder="Red, Blue, Green">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Features</label>
+                                            <div style="display: flex; gap: 1rem; align-items: center;">
+                                                <label><input type="checkbox" id="productTrending"> Trending</label>
+                                                <label><input type="checkbox" id="productNewLaunch"> New Launch</label>
+                                                <label><input type="checkbox" id="productMostSelling"> Most Selling</label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group full-width">
+                                            <label>Description *</label>
+                                            <textarea id="productDescription" required></textarea>
+                                        </div>
+                                        <div class="form-group full-width">
+                                            <button type="submit" class="btn btn-primary">Add Product</button>
+                                            <button type="button" class="btn btn-secondary" onclick="toggleAddProductForm()">Cancel</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productsTable">
+                                    <!-- Products will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Orders Tab -->
+                    <div id="ordersTab" class="tab-content">
+                        <div class="admin-content">
+                            <h2>Order Management</h2>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <select id="orderStatusFilter" onchange="filterOrders()">
+                                    <option value="">All Orders</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="processing">Processing</option>
+                                    <option value="shipped">Shipped</option>
+                                    <option value="delivered">Delivered</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ordersTable">
+                                    <!-- Orders will be loaded here -->
+                                </tbody>
+                            </table>
+
+                            <div class="pagination" id="ordersPagination">
+                                <!-- Pagination will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Users Tab -->
+                    <div id="usersTab" class="tab-content">
+                        <div class="admin-content">
+                            <h2>User Management</h2>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <input type="text" id="userSearch" placeholder="Search users..." onkeyup="searchUsers()" style="padding: 0.5rem; border-radius: 5px; border: 1px solid #ddd; min-width: 200px;">
+                            </div>
+
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Coins</th>
+                                        <th>Joined</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTable">
+                                    <!-- Users will be loaded here -->
+                                </tbody>
+                            </table>
+
+                            <div class="pagination" id="usersPagination">
+                                <!-- Pagination will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Tab -->
+                    <div id="reviewsTab" class="tab-content">
+                        <div class="admin-content">
+                            <h2>Review Management</h2>
+
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Rating</th>
+                                        <th>Review</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reviewsTable">
+                                    <!-- Reviews will be loaded here -->
+                                </tbody>
+                            </table>
+
+                            <div class="pagination" id="reviewsPagination">
+                                <!-- Pagination will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coupons Tab -->
+                    <div id="couponsTab" class="tab-content">
+                        <div class="admin-content">
+                            <h2>Coupon Management</h2>
+                            
+                            <button class="btn btn-primary" onclick="toggleAddCouponForm()">+ Create New Coupon</button>
+                            
+                            <div id="addCouponForm" class="add-product-form" style="display: none;">
+                                <h3>Create New Coupon</h3>
+                                <form id="newCouponForm" onsubmit="createCoupon(event)">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Coupon Code *</label>
+                                            <input type="text" id="couponCode" required placeholder="SAVE20">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Owner (User ID) *</label>
+                                            <input type="text" id="couponOwner" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Discount *</label>
+                                            <input type="number" id="couponDiscount" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Discount Type *</label>
+                                            <select id="couponDiscountType" required>
+                                                <option value="percentage">Percentage</option>
+                                                <option value="fixed">Fixed Amount</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Max Uses *</label>
+                                            <input type="number" id="couponMaxUses" required>
+                                        </div>
+                                        <div class="form-group full-width">
+                                            <button type="submit" class="btn btn-primary">Create Coupon</button>
+                                            <button type="button" class="btn btn-secondary" onclick="toggleAddCouponForm()">Cancel</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div style="margin-bottom: 1rem;">
+                                <select id="couponStatusFilter" onchange="filterCoupons()">
+                                    <option value="">All Coupons</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Owner</th>
+                                        <th>Discount</th>
+                                        <th>Uses</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="couponsTable">
+                                    <!-- Coupons will be loaded here -->
+                                </tbody>
+                            </table>
+
+                            <div class="pagination" id="couponsPagination">
+                                <!-- Pagination will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Tab -->
+                    <div id="contactTab" class="tab-content">
+                        <div class="admin-content">
+                            <h2>Contact Messages</h2>
+
+                            <div style="margin-bottom: 1rem;">
+                                <select id="contactStatusFilter" onchange="filterContactMessages()">
+                                    <option value="">All Messages</option>
+                                    <option value="unread">Unread</option>
+                                    <option value="read">Read</option>
+                                    <option value="responded">Responded</option>
+                                </select>
+                            </div>
+
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Subject</th>
+                                        <th>Message</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="contactTable">
+                                    <!-- Contact messages will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>
